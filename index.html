@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <title>Ultron</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2224%22 fill=%22%23090d12%22 stroke=%22%2370efff%22 stroke-width=%224%22/><circle cx=%2232%22 cy=%2232%22 r=%226%22 fill=%22%2370efff%22/></svg>">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <button class="icon-button" id="menuButton" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <span>ULTRON</span>
+      </div>
+      <button class="icon-button status-button" id="notifyButton" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="core-section">
+        <div class="orb-wrap" id="orbWrap">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit orbit-c"></div>
+          <button class="orb" id="voiceButton" aria-label="Talk to Ultron">
+            <div class="orb-glass">
+              <div class="orb-pulse"></div>
+              <div class="orb-core"></div>
+            </div>
+          </button>
+        </div>
+        <p class="status" id="statusText">Say "Hey Ultron" or tap to speak</p>
+      </section>
+
+      <section class="conversation" id="conversation">
+        <div class="message ultron">
+          <span class="sender">Ultron</span>
+          <p>Systems ready. What can I do for you?</p>
+        </div>
+      </section>
+
+      <form class="composer" id="commandForm">
+        <button type="button" class="attach-button" id="summaryButton" aria-label="Summarize text">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <input id="commandInput" autocomplete="off" placeholder="Ask Ultron anything">
+        <button type="submit" class="send-button" aria-label="Send">
+          <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="summaryDialog">
+    <form method="dialog" class="dialog-card" id="summaryForm">
+      <div class="dialog-head">
+        <h2>Summarize</h2>
+        <button value="cancel" aria-label="Close">×</button>
+      </div>
+      <textarea id="summaryText" placeholder="Paste an email, message, meeting, or voice-note transcript..." rows="7"></textarea>
+      <button class="dialog-action" id="runSummary" value="default">Summarize</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
